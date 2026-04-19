@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Book Hotel</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+
+<h1>Book Your Stay</h1>
+
+<div class="booking-box">
+  <h2 id="hotelName"></h2>
+
+  <form id="bookingForm">
+    <input type="text" id="name" placeholder="Your Name" required>
+    <input type="text" id="phone" placeholder="Phone Number" required>
+    <input type="date" id="checkin" required>
+    <input type="date" id="checkout" required>
+
+    <button type="submit">Confirm Booking</button>
+  </form>
+
+  <p id="message"></p>
+</div>
+
+<script src="../js/app.js"></script>
+
+<script>
+const params = new URLSearchParams(window.location.search);
+const id = params.get("id");
+
+const hotel = hotels.find(h => h.id == id);
+
+document.getElementById("hotelName").innerText = hotel.name;
+
+// handle booking
+document.getElementById("bookingForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  const booking = {
+    hotelId: hotel.id,
+    hotelName: hotel.name,
+    name: document.getElementById("name").value,
+    phone: document.getElementById("phone").value,
+    checkin: document.getElementById("checkin").value,
+    checkout: document.getElementById("checkout").value
+  };
+
+  let bookings = JSON.parse(localStorage.getItem("bookings")) || [];
+  bookings.push(booking);
+  localStorage.setItem("bookings", JSON.stringify(bookings));
+
+  document.getElementById("message").innerText =
+    "Booking successful! We will contact you soon.";
+});
+</script>
+
+</body>
+</html>

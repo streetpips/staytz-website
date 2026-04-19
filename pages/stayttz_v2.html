@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StayTZ - Hotels in Tanzania</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500&display=swap');
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --orange: #E06B30;
+      --orange-dark: #c9592a;
+      --orange-light: #fef0e8;
+      --dark: #0a1628;
+      --dark-mid: #152338;
+      --white: #ffffff;
+      --gray-50: #f9f9f7;
+      --gray-100: #f2f1ee;
+      --gray-200: #e4e3df;
+      --gray-300: #cccbc6;
+      --gray-400: #9e9d97;
+      --gray-600: #5f5e58;
+      --gray-900: #181816;
+      --serif: 'Playfair Display', 'Georgia', 'Times New Roman', serif;
+      --sans: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --radius-pill: 999px;
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--sans);
+      background: var(--gray-50);
+      color: var(--gray-900);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { text-decoration: none; color: inherit; }
+    button { font-family: var(--sans); cursor: pointer; border: none; background: none; }
+    input { font-family: var(--sans); }
+
+    /* ==============================
+       NAVBAR
+    ============================== */
+    .navbar {
+      position: sticky; top: 0; z-index: 200;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 48px; height: 68px;
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--gray-200);
+    }
+    .logo {
+      font-family: var(--serif);
+      font-size: 26px; font-weight: 900;
+      letter-spacing: -0.5px; color: var(--gray-900);
+      flex-shrink: 0;
+    }
+    .logo span { color: var(--orange); }
+    .nav-links {
+      display: flex; gap: 36px;
+    }
+    .nav-links a {
+      font-size: 14px; font-weight: 400;
+      color: var(--gray-600);
+      transition: color 0.2s;
+      position: relative;
+    }
+    .nav-links a::after {
+      content: ''; position: absolute; bottom: -4px; left: 0;
+      width: 0; height: 2px; background: var(--orange);
+      transition: width 0.2s;
+    }
+    .nav-links a:hover { color: var(--gray-900); }
+    .nav-links a:hover::after { width: 100%; }
+    .nav-right { display: flex; align-items: center; gap: 10px; }
+    .nav-pill {
+      font-size: 13px; font-weight: 500;
+      padding: 7px 16px; border-radius: var(--radius-pill);
+      border: 1px solid var(--gray-200);
+      color: var(--gray-600);
+      transition: all 0.18s;
+    }
+    .nav-pill:hover { border-color: var(--gray-400); color: var(--gray-900); }
+    .nav-pill.primary {
+      background: var(--orange); border-color: var(--orange);
+      color: #fff;
+    }
+    .nav-pill.primary:hover { background: var(--orange-dark); }
+    .hamburger {
+      display: none; flex-direction: column; gap: 5px;
+      padding: 8px; cursor: pointer;
+    }
+    .hamburger span {
+      display: block; width: 22px; height: 2px;
+      background: var(--gray-900); border-radius: 2px;
+      transition: all 0.2s;
+    }
+    .mobile-nav {
+      display: none; flex-direction: column;
+      background: var(--white); border-bottom: 1px solid var(--gray-200);
+      padding: 20px 24px; gap: 18px;
+    }
+    .mobile-nav a { font-size: 16px; color: var(--gray-600); font-weight: 400; }
+    .mobile-nav.open { display: flex; }
+
+    /* ==============================
+       HERO
+    ============================== */
+    .hero {
+      position: relative; overflow: hidden;
+      background: var(--dark);
+      padding: 90px 48px 72px;
+      min-height: 520px;
+      display: flex; align-items: center;
+    }
+    .hero-bg {
+      position: absolute; inset: 0; z-index: 0;
+      background:
+        radial-gradient(ellipse 60% 70% at 80% 40%, rgba(224,107,48,0.22) 0%, transparent 60%),
+        radial-gradient(ellipse 40% 50% at 10% 80%, rgba(21,35,56,0.8) 0%, transparent 70%),
+        linear-gradient(145deg, #080f1f 0%, #0d1c30 40%, #14243d 100%);
+    }
+    .hero-dots {
+      position: absolute; inset: 0; z-index: 0; opacity: 0.15;
+      background-image: radial-gradient(circle, rgba(255,255,255,0.6) 1px, transparent 1px);
+      background-size: 36px 36px;
+    }
+    .hero-content {
+      position: relative; z-index: 1;
+      max-width: 800px;
+    }
+    .hero-tag {
+      display: inline-flex; align-items: center; gap: 12px;
+      font-size: 11px; font-weight: 500;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--orange); margin-bottom: 24px;
+    }
+    .hero-tag::before {
+      content: ''; width: 32px; height: 1px; background: var(--orange);
+    }
+    .hero h1 {
+      font-family: var(--serif);
+      font-size: clamp(40px, 5.5vw, 68px);
+      font-weight: 900; line-height: 1.05;
+      color: var(--white);
+      letter-spacing: -2px; margin-bottom: 20px;
+    }
+    .hero h1 em { font-style: italic; color: var(--orange); }
+    .hero-sub {
+      font-size: 17px; font-weight: 300;
+      color: rgba(255,255,255,0.55);
+      max-width: 460px; margin-bottom: 48px; line-height: 1.8;
+    }
+
+    /* Search */
+    .search-box {
+      display: flex; align-items: stretch;
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      max-width: 740px;
+      box-shadow: 0 28px 56px rgba(0,0,0,0.45), 0 4px 16px rgba(0,0,0,0.2);
+    }
+    .sf {
+      flex: 1; display: flex; flex-direction: column;
+      padding: 16px 22px;
+      border-right: 1px solid var(--gray-200);
+      min-width: 0;
+    }
+    .sf:last-of-type { border-right: none; }
+    .sf label {
+      font-size: 10px; font-weight: 500;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--gray-400); margin-bottom: 5px; cursor: default;
+    }
+    .sf input {
+      border: none; outline: none;
+      font-size: 14px; font-weight: 400;
+      color: var(--gray-900); background: transparent; width: 100%;
+    }
+    .sf input::placeholder { color: var(--gray-300); }
+    .search-btn {
+      background: var(--orange); color: var(--white);
+      font-size: 14px; font-weight: 500;
+      letter-spacing: 0.04em;
+      padding: 0 36px; flex-shrink: 0;
+      transition: background 0.2s;
+    }
+    .search-btn:hover { background: var(--orange-dark); }
+
+    /* ==============================
+       TAGS BAR
+    ============================== */
+    .tags-bar {
+      display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+      padding: 22px 48px;
+      background: var(--white);
+      border-bottom: 1px solid var(--gray-200);
+    }
+    .tag {
+      font-size: 13px; font-weight: 400;
+      padding: 8px 20px; border-radius: var(--radius-pill);
+      border: 1px solid var(--gray-200); color: var(--gray-600);
+      background: transparent; transition: all 0.18s;
+    }
+    .tag:hover { border-color: var(--orange); color: var(--orange); }
+    .tag.active {
+      background: var(--orange); border-color: var(--orange); color: var(--white);
+    }
+
+    /* ==============================
+       HOTELS SECTION
+    ============================== */
+    .hotels-section {
+      padding: 52px 48px 72px;
+    }
+    .section-header {
+      display: flex; align-items: baseline; justify-content: space-between;
+      margin-bottom: 32px;
+    }
+    .section-title {
+      font-family: var(--serif);
+      font-size: 30px; font-weight: 700;
+      letter-spacing: -0.5px; color: var(--gray-900);
+    }
+    .view-all {
+      font-size: 13px; font-weight: 500;
+      color: var(--orange); transition: color 0.2s;
+    }
+    .view-all:hover { color: var(--orange-dark); }
+
+    /* Grid */
+    .hotel-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 24px;
+    }
+
+    /* Card */
+    .hotel-card {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--gray-200);
+      overflow: hidden; cursor: pointer;
+      display: flex; flex-direction: column;
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+    .hotel-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+      border-color: var(--gray-300);
+    }
+    .card-img-wrap {
+      position: relative; overflow: hidden;
+    }
+    .card-img-placeholder {
+      height: 200px; width: 100%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 56px;
+      background: linear-gradient(135deg, var(--gray-100) 0%, var(--gray-200) 100%);
+    }
+    .card-img {
+      width: 100%; height: 200px;
+      object-fit: cover; display: block;
+      transition: transform 0.4s ease;
+    }
+    .hotel-card:hover .card-img { transform: scale(1.04); }
+    .card-category-badge {
+      position: absolute; top: 14px; left: 14px;
+      font-size: 11px; font-weight: 500;
+      padding: 4px 12px; border-radius: var(--radius-pill);
+      background: rgba(10,22,40,0.75);
+      color: rgba(255,255,255,0.95);
+      backdrop-filter: blur(4px);
+    }
+    .card-body {
+      padding: 18px 20px 20px;
+      display: flex; flex-direction: column; flex: 1;
+    }
+    .card-top {
+      display: flex; justify-content: space-between;
+      align-items: flex-start; gap: 8px; margin-bottom: 6px;
+    }
+    .card-name {
+      font-size: 15px; font-weight: 500;
+      line-height: 1.3; color: var(--gray-900);
+    }
+    .card-stars {
+      font-size: 11px; color: var(--orange);
+      letter-spacing: 1.5px; flex-shrink: 0; padding-top: 2px;
+    }
+    .card-loc {
+      font-size: 12px; color: var(--gray-400);
+      margin-bottom: 16px;
+      display: flex; align-items: center; gap: 4px;
+    }
+    .card-footer {
+      display: flex; align-items: flex-end;
+      justify-content: space-between; margin-top: auto;
+    }
+    .card-price {
+      font-size: 20px; font-weight: 500;
+      line-height: 1; color: var(--gray-900);
+    }
+    .card-price small {
+      font-size: 12px; font-weight: 400;
+      color: var(--gray-400); display: block; margin-top: 3px;
+    }
+    .card-meta {
+      display: flex; flex-direction: column;
+      align-items: flex-end; gap: 6px;
+    }
+    .card-tag {
+      font-size: 11px; font-weight: 500;
+      padding: 4px 12px; border-radius: var(--radius-pill);
+      background: var(--orange-light); color: var(--orange-dark);
+    }
+    .card-rating {
+      display: flex; align-items: center; gap: 5px;
+      font-size: 12px; font-weight: 500; color: var(--gray-600);
+    }
+    .rating-dot {
+      width: 7px; height: 7px; border-radius: 50%; background: #22c55e;
+    }
+
+    .no-results {
+      font-size: 15px; color: var(--gray-400);
+      text-align: center; padding: 56px 0; grid-column: 1 / -1;
+    }
+
+    /* ==============================
+       AUTH MODAL
+    ============================== */
+    .modal-overlay {
+      display: none; position: fixed; inset: 0; z-index: 999;
+      background: rgba(8,15,31,0.7);
+      backdrop-filter: blur(6px);
+      align-items: center; justify-content: center;
+      padding: 24px;
+    }
+    .modal-overlay.open { display: flex; }
+
+    .modal {
+      background: var(--white);
+      border-radius: 20px;
+      width: 100%; max-width: 440px;
+      padding: 40px 40px 36px;
+      position: relative;
+      animation: modalIn 0.25s ease;
+    }
+    @keyframes modalIn {
+      from { opacity: 0; transform: translateY(20px) scale(0.97); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .modal-close {
+      position: absolute; top: 18px; right: 20px;
+      font-size: 22px; color: var(--gray-400);
+      cursor: pointer; line-height: 1;
+      transition: color 0.15s;
+    }
+    .modal-close:hover { color: var(--gray-900); }
+
+    .modal-logo {
+      font-family: var(--serif);
+      font-size: 22px; font-weight: 900;
+      color: var(--gray-900); margin-bottom: 6px;
+    }
+    .modal-logo span { color: var(--orange); }
+
+    .modal-title {
+      font-family: var(--serif);
+      font-size: 26px; font-weight: 700;
+      letter-spacing: -0.5px; color: var(--gray-900);
+      margin-bottom: 6px;
+    }
+    .modal-sub {
+      font-size: 14px; color: var(--gray-400);
+      margin-bottom: 28px;
+    }
+
+    /* Tabs */
+    .auth-tabs {
+      display: flex; gap: 0;
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius-pill);
+      padding: 4px; margin-bottom: 28px;
+    }
+    .auth-tab {
+      flex: 1; text-align: center;
+      font-size: 14px; font-weight: 500;
+      padding: 9px; border-radius: var(--radius-pill);
+      color: var(--gray-400);
+      transition: all 0.2s;
+    }
+    .auth-tab.active {
+      background: var(--orange);
+      color: var(--white);
+    }
+
+    /* Form */
+    .auth-form { display: none; flex-direction: column; gap: 16px; }
+    .auth-form.active { display: flex; }
+
+    .form-group { display: flex; flex-direction: column; gap: 6px; }
+    .form-group label {
+      font-size: 12px; font-weight: 500;
+      letter-spacing: 0.04em; color: var(--gray-600);
+    }
+    .form-group input {
+      padding: 12px 16px;
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius-sm);
+      font-size: 14px; color: var(--gray-900);
+      outline: none;
+      transition: border-color 0.18s;
+    }
+    .form-group input:focus { border-color: var(--orange); }
+    .form-group input.error { border-color: #e53e3e; }
+    .form-error {
+      font-size: 12px; color: #e53e3e;
+      display: none;
+    }
+    .form-error.show { display: block; }
+
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+    .forgot-link {
+      font-size: 12px; color: var(--orange);
+      text-align: right; margin-top: -8px;
+      cursor: pointer;
+    }
+    .forgot-link:hover { color: var(--orange-dark); }
+
+    .auth-submit {
+      width: 100%; padding: 14px;
+      background: var(--orange); color: var(--white);
+      font-size: 15px; font-weight: 500;
+      border-radius: var(--radius-sm);
+      transition: background 0.2s;
+      margin-top: 4px;
+    }
+    .auth-submit:hover { background: var(--orange-dark); }
+    .auth-submit:disabled { background: var(--gray-300); cursor: not-allowed; }
+
+    .auth-divider {
+      display: flex; align-items: center; gap: 12px;
+      font-size: 12px; color: var(--gray-300);
+    }
+    .auth-divider::before, .auth-divider::after {
+      content: ''; flex: 1; height: 1px; background: var(--gray-200);
+    }
+
+    .google-btn {
+      width: 100%; padding: 12px;
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius-sm);
+      font-size: 14px; font-weight: 500;
+      color: var(--gray-900);
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+      transition: border-color 0.18s, background 0.18s;
+    }
+    .google-btn:hover { border-color: var(--gray-400); background: var(--gray-50); }
+
+    .auth-footer {
+      font-size: 13px; color: var(--gray-400);
+      text-align: center; margin-top: 4px;
+    }
+    .auth-footer span {
+      color: var(--orange); cursor: pointer; font-weight: 500;
+    }
+    .auth-footer span:hover { color: var(--orange-dark); }
+
+    /* Logged-in avatar in navbar */
+    .nav-avatar {
+      width: 34px; height: 34px; border-radius: 50%;
+      background: var(--orange);
+      color: var(--white); font-size: 13px; font-weight: 500;
+      display: none; align-items: center; justify-content: center;
+      cursor: pointer; flex-shrink: 0;
+    }
+    .nav-avatar.show { display: flex; }
+
+    /* Toast */
+    .toast {
+      position: fixed; bottom: 32px; left: 50%; transform: translateX(-50%) translateY(20px);
+      background: var(--gray-900); color: var(--white);
+      font-size: 14px; padding: 12px 24px;
+      border-radius: var(--radius-pill);
+      opacity: 0; transition: all 0.3s;
+      z-index: 9999; white-space: nowrap;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* ==============================
+       DESTINATIONS STRIP
+    ============================== */
+    .destinations {
+      background: var(--dark);
+      padding: 56px 48px;
+    }
+    .dest-title {
+      font-family: var(--serif);
+      font-size: 28px; font-weight: 700;
+      color: var(--white); margin-bottom: 28px;
+      letter-spacing: -0.3px;
+    }
+    .dest-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 16px;
+    }
+    .dest-card {
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.08);
+      cursor: pointer;
+      transition: transform 0.2s, border-color 0.2s;
+      background: var(--dark-mid);
+      padding: 28px 20px;
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .dest-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--orange);
+    }
+    .dest-emoji { font-size: 32px; }
+    .dest-name {
+      font-size: 15px; font-weight: 500; color: var(--white);
+    }
+    .dest-count {
+      font-size: 12px; color: rgba(255,255,255,0.4);
+    }
+
+    /* ==============================
+       FOOTER
+    ============================== */
+    .footer {
+      background: #060d18;
+      padding: 60px 48px 32px;
+      border-top: 1px solid rgba(255,255,255,0.05);
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 48px; margin-bottom: 48px;
+    }
+    .footer-brand .logo { color: var(--white); margin-bottom: 12px; }
+    .footer-brand p {
+      font-size: 14px; font-weight: 300; line-height: 1.8;
+      color: rgba(255,255,255,0.35); max-width: 240px;
+    }
+    .footer-col h4 {
+      font-size: 11px; font-weight: 500;
+      text-transform: uppercase; letter-spacing: 0.08em;
+      color: var(--white); margin-bottom: 16px;
+    }
+    .footer-col a {
+      display: block; font-size: 14px;
+      color: rgba(255,255,255,0.4);
+      margin-bottom: 10px; transition: color 0.18s;
+    }
+    .footer-col a:hover { color: var(--white); }
+    .footer-copy {
+      font-size: 13px; color: rgba(255,255,255,0.2);
+      border-top: 1px solid rgba(255,255,255,0.06);
+      padding-top: 24px;
+    }
+
+    /* ==============================
+       RESPONSIVE
+    ============================== */
+    @media (max-width: 960px) {
+      .navbar { padding: 0 24px; }
+      .nav-links { display: none; }
+      .nav-right { display: none; }
+      .hamburger { display: flex; }
+      .hero { padding: 64px 24px 56px; min-height: auto; }
+      .search-box { flex-direction: column; border-radius: var(--radius-md); }
+      .sf { border-right: none; border-bottom: 1px solid var(--gray-200); }
+      .sf:last-of-type { border-bottom: none; }
+      .search-btn { padding: 18px; text-align: center; border-radius: 0 0 var(--radius-md) var(--radius-md); }
+      .tags-bar { padding: 16px 24px; }
+      .hotels-section { padding: 36px 24px 56px; }
+      .destinations { padding: 48px 24px; }
+      .footer { padding: 48px 24px 28px; }
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
+    }
+    @media (max-width: 600px) {
+      .hero h1 { font-size: 38px; letter-spacing: -1px; }
+      .hotel-grid { grid-template-columns: 1fr; }
+      .dest-grid { grid-template-columns: 1fr 1fr; }
+      .footer-grid { grid-template-columns: 1fr; gap: 28px; }
+      .sf-dates { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="logo">Stay<span>TZ</span></div>
+    <nav class="nav-links">
+      <a href="#">Home</a>
+      <a href="#">Hotels</a>
+      <a href="#">Deals</a>
+      <a href="#">Contact</a>
+    </nav>
+    <div class="nav-right">
+      <button class="nav-pill">🌐 EN</button>
+      <button class="nav-pill">TZS</button>
+      <button class="nav-pill primary" id="signInBtn">Sign in</button>
+      <div class="nav-avatar" id="navAvatar"></div>
+    </div>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <div class="mobile-nav" id="mobileNav">
+    <a href="#">Home</a>
+    <a href="#">Hotels</a>
+    <a href="#">Deals</a>
+    <a href="#">Contact</a>
+  </div>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-dots"></div>
+    <div class="hero-content">
+      <div class="hero-tag">Tanzania's finest stays</div>
+      <h1>Find Your <em>Perfect</em><br>Stay in Tanzania</h1>
+      <p class="hero-sub">Book unique accommodations across Dar es Salaam, Zanzibar, Arusha, and beyond.</p>
+
+      <div class="search-box">
+        <div class="sf">
+          <label>Destination</label>
+          <input type="text" placeholder="Dar, Zanzibar, Arusha…" id="searchCity">
+        </div>
+        <div class="sf sf-dates">
+          <label>Check-in → Check-out</label>
+          <input type="text" placeholder="Select dates" id="searchDates">
+        </div>
+        <div class="sf">
+          <label>Guests</label>
+          <input type="text" placeholder="2 adults · 1 room" id="searchGuests">
+        </div>
+        <button class="search-btn" id="searchBtn">Search</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FILTER TAGS -->
+  <div class="tags-bar">
+    <button class="tag active" data-filter="all">All</button>
+    <button class="tag" data-filter="beachfront">🏖 Beachfront</button>
+    <button class="tag" data-filter="city">🏙 City Center</button>
+    <button class="tag" data-filter="romantic">💑 Romantic</button>
+    <button class="tag" data-filter="family">👨‍👩‍👧 Family Friendly</button>
+    <button class="tag" data-filter="luxury">✨ Luxury</button>
+    <button class="tag" data-filter="budget">💰 Budget</button>
+    <button class="tag" data-filter="safari">🦁 Safari</button>
+  </div>
+
+  <!-- HOTELS -->
+  <section class="hotels-section">
+    <div class="section-header">
+      <h2 class="section-title">Featured Hotels</h2>
+      <a href="#" class="view-all">View all &rarr;</a>
+    </div>
+    <div class="hotel-grid" id="hotelContainer"></div>
+  </section>
+
+  <!-- DESTINATIONS -->
+  <section class="destinations">
+    <h2 class="dest-title">Popular Destinations</h2>
+    <div class="dest-grid">
+      <div class="dest-card"><div class="dest-emoji">🌇</div><div class="dest-name">Dar es Salaam</div><div class="dest-count">142 hotels</div></div>
+      <div class="dest-card"><div class="dest-emoji">🏝</div><div class="dest-name">Zanzibar</div><div class="dest-count">89 hotels</div></div>
+      <div class="dest-card"><div class="dest-emoji">🏔</div><div class="dest-name">Arusha</div><div class="dest-count">56 hotels</div></div>
+      <div class="dest-card"><div class="dest-emoji">🦒</div><div class="dest-name">Serengeti</div><div class="dest-count">24 lodges</div></div>
+      <div class="dest-card"><div class="dest-emoji">⛰</div><div class="dest-name">Moshi</div><div class="dest-count">38 hotels</div></div>
+      <div class="dest-card"><div class="dest-emoji">🌊</div><div class="dest-name">Pemba Island</div><div class="dest-count">12 resorts</div></div>
+    </div>
+  </section>
+
+  <!-- AUTH MODAL -->
+  <div class="modal-overlay" id="authModal">
+    <div class="modal">
+      <button class="modal-close" id="modalClose">&times;</button>
+      <div class="modal-logo">Stay<span>TZ</span></div>
+      <h2 class="modal-title" id="modalTitle">Welcome back</h2>
+      <p class="modal-sub" id="modalSub">Sign in to manage your bookings</p>
+
+      <div class="auth-tabs">
+        <button class="auth-tab active" id="tabSignIn">Sign in</button>
+        <button class="auth-tab" id="tabSignUp">Create account</button>
+      </div>
+
+      <!-- SIGN IN FORM -->
+      <div class="auth-form active" id="formSignIn">
+        <div class="form-group">
+          <label>Email address</label>
+          <input type="email" id="siEmail" placeholder="you@example.com">
+          <span class="form-error" id="siEmailErr">Please enter a valid email.</span>
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" id="siPassword" placeholder="Your password">
+          <span class="form-error" id="siPassErr">Password must be at least 6 characters.</span>
+        </div>
+        <div class="forgot-link">Forgot password?</div>
+        <button class="auth-submit" id="siSubmit">Sign in</button>
+        <div class="auth-divider">or</div>
+        <button class="google-btn" id="googleBtn">
+          <svg width="18" height="18" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.18 1.48-4.97 2.31-8.16 2.31-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+          Continue with Google
+        </button>
+        <p class="auth-footer">Don't have an account? <span id="switchToSignUp">Create one</span></p>
+      </div>
+
+      <!-- SIGN UP FORM -->
+      <div class="auth-form" id="formSignUp">
+        <div class="form-row">
+          <div class="form-group">
+            <label>First name</label>
+            <input type="text" id="suFirst" placeholder="John">
+            <span class="form-error" id="suFirstErr">Required.</span>
+          </div>
+          <div class="form-group">
+            <label>Last name</label>
+            <input type="text" id="suLast" placeholder="Doe">
+            <span class="form-error" id="suLastErr">Required.</span>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Email address</label>
+          <input type="email" id="suEmail" placeholder="you@example.com">
+          <span class="form-error" id="suEmailErr">Please enter a valid email.</span>
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" id="suPassword" placeholder="Min. 6 characters">
+          <span class="form-error" id="suPassErr">Password must be at least 6 characters.</span>
+        </div>
+        <div class="form-group">
+          <label>Confirm password</label>
+          <input type="password" id="suConfirm" placeholder="Repeat password">
+          <span class="form-error" id="suConfirmErr">Passwords do not match.</span>
+        </div>
+        <button class="auth-submit" id="suSubmit">Create account</button>
+        <p class="auth-footer">Already have an account? <span id="switchToSignIn">Sign in</span></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast"></div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo">Stay<span>TZ</span></div>
+        <p>Book unique accommodations across Tanzania. Discover hidden gems and iconic stays.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <a href="#">Dar es Salaam</a>
+        <a href="#">Zanzibar</a>
+        <a href="#">Arusha</a>
+        <a href="#">Moshi</a>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <a href="#">About Us</a>
+        <a href="#">Careers</a>
+        <a href="#">Press</a>
+        <a href="#">Contact</a>
+      </div>
+      <div class="footer-col">
+        <h4>Support</h4>
+        <a href="#">Help Center</a>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms</a>
+        <a href="#">List Your Hotel</a>
+      </div>
+    </div>
+    <p class="footer-copy">&copy; 2025 StayTZ &mdash; All rights reserved.</p>
+  </footer>
+
+  <script>
+    // ── Hotel Data ──
+    const hotels = [
+      { id:1, name:"Serena Hotel Dar es Salaam", loc:"Dar es Salaam · City Center", price:"TZS 320,000", stars:5, tag:"Popular", rating:9.2, cats:["city"], img:"", emoji:"🏙️" },
+      { id:2, name:"Zanzibar Beach Resort", loc:"Zanzibar · Nungwi Beach", price:"TZS 480,000", stars:5, tag:"Beachfront", rating:9.5, cats:["beachfront","romantic"], img:"", emoji:"🏖️" },
+      { id:3, name:"Mount Meru Hotel", loc:"Arusha · Near Kilimanjaro", price:"TZS 210,000", stars:4, tag:"Safari Gateway", rating:8.8, cats:["safari"], img:"", emoji:"🏔️" },
+      { id:4, name:"Hyatt Regency Dar", loc:"Dar es Salaam · Masaki", price:"TZS 550,000", stars:5, tag:"Luxury", rating:9.4, cats:["luxury","city"], img:"", emoji:"✨" },
+      { id:5, name:"Manta Resort Pemba", loc:"Pemba Island · Pemba Channel", price:"TZS 890,000", stars:5, tag:"Unique Stay", rating:9.7, cats:["luxury","beachfront","romantic"], img:"", emoji:"🤿" },
+      { id:6, name:"Kilimanjaro Hotel", loc:"Dar es Salaam · Kivukoni", price:"TZS 180,000", stars:3, tag:"Best Value", rating:8.1, cats:["budget","city"], img:"", emoji:"🌅" },
+      { id:7, name:"Ras Nungwi Beach Hotel", loc:"Zanzibar · Ras Nungwi", price:"TZS 420,000", stars:4, tag:"Family Pick", rating:8.9, cats:["beachfront","family"], img:"", emoji:"🌴" },
+      { id:8, name:"Kibo Palace Hotel", loc:"Arusha · Town Center", price:"TZS 245,000", stars:4, tag:"Safari Base", rating:8.5, cats:["safari","city"], img:"", emoji:"🦁" },
+      { id:9, name:"White Sand Luxury Villas", loc:"Zanzibar · Kiwengwa", price:"TZS 760,000", stars:5, tag:"Romantic", rating:9.6, cats:["romantic","luxury","beachfront"], img:"", emoji:"💑" },
+    ];
+
+    let activeFilter = "all";
+    let searchQuery  = "";
+
+    function stars(n) { return "★".repeat(n) + "☆".repeat(5-n); }
+
+    function render() {
+      const grid = document.getElementById("hotelContainer");
+      const list = hotels.filter(h => {
+        const f = activeFilter === "all" || h.cats.includes(activeFilter);
+        const s = !searchQuery || h.name.toLowerCase().includes(searchQuery) || h.loc.toLowerCase().includes(searchQuery);
+        return f && s;
+      });
+
+      grid.innerHTML = "";
+
+      if (!list.length) {
+        grid.innerHTML = '<p class="no-results">No hotels found. Try a different filter or search term.</p>';
+        return;
+      }
+
+      list.forEach(h => {
+        const imgHtml = h.img
+          ? `<img class="card-img" src="${h.img}" alt="${h.name}">`
+          : `<div class="card-img-placeholder">${h.emoji}</div>`;
+
+        const card = document.createElement("div");
+        card.className = "hotel-card";
+        card.innerHTML = `
+          <div class="card-img-wrap">
+            ${imgHtml}
+            <div class="card-category-badge">${h.tag}</div>
+          </div>
+          <div class="card-body">
+            <div class="card-top">
+              <div class="card-name">${h.name}</div>
+              <div class="card-stars">${stars(h.stars)}</div>
+            </div>
+            <div class="card-loc">📍 ${h.loc}</div>
+            <div class="card-footer">
+              <div>
+                <div class="card-price">${h.price}<small>per night</small></div>
+              </div>
+              <div class="card-meta">
+                <div class="card-rating"><div class="rating-dot"></div>${h.rating.toFixed(1)}</div>
+              </div>
+            </div>
+          </div>`;
+        grid.appendChild(card);
+      });
+    }
+
+    // Tags
+    document.querySelectorAll(".tag").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tag").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeFilter = btn.dataset.filter;
+        render();
+      });
+    });
+
+    // Search
+    document.getElementById("searchBtn").addEventListener("click", () => {
+      searchQuery = document.getElementById("searchCity").value.trim().toLowerCase();
+      activeFilter = "all";
+      document.querySelectorAll(".tag").forEach(b => b.classList.remove("active"));
+      document.querySelector('[data-filter="all"]').classList.add("active");
+      render();
+    });
+    document.getElementById("searchCity").addEventListener("keydown", e => {
+      if (e.key === "Enter") document.getElementById("searchBtn").click();
+    });
+
+    // Hamburger
+    document.getElementById("hamburger").addEventListener("click", () => {
+      document.getElementById("mobileNav").classList.toggle("open");
+    });
+
+    render();
+
+    // ── Auth Modal ──
+    const modal      = document.getElementById("authModal");
+    const signInBtn  = document.getElementById("signInBtn");
+    const modalClose = document.getElementById("modalClose");
+    const tabSignIn  = document.getElementById("tabSignIn");
+    const tabSignUp  = document.getElementById("tabSignUp");
+    const formSignIn = document.getElementById("formSignIn");
+    const formSignUp = document.getElementById("formSignUp");
+    const navAvatar  = document.getElementById("navAvatar");
+    const toast      = document.getElementById("toast");
+
+    let currentUser = null;
+
+    function openModal(tab) {
+      modal.classList.add("open");
+      document.body.style.overflow = "hidden";
+      switchTab(tab || "signin");
+    }
+    function closeModal() {
+      modal.classList.remove("open");
+      document.body.style.overflow = "";
+      clearErrors();
+    }
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 3000);
+    }
+    function clearErrors() {
+      document.querySelectorAll(".form-error").forEach(e => e.classList.remove("show"));
+      document.querySelectorAll(".form-group input").forEach(i => i.classList.remove("error"));
+    }
+    function fieldError(inputId, errId) {
+      document.getElementById(inputId).classList.add("error");
+      document.getElementById(errId).classList.add("show");
+    }
+    function isEmail(v) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); }
+
+    function switchTab(tab) {
+      clearErrors();
+      if (tab === "signin") {
+        tabSignIn.classList.add("active");   tabSignUp.classList.remove("active");
+        formSignIn.classList.add("active");  formSignUp.classList.remove("active");
+        document.getElementById("modalTitle").textContent = "Welcome back";
+        document.getElementById("modalSub").textContent   = "Sign in to manage your bookings";
+      } else {
+        tabSignUp.classList.add("active");   tabSignIn.classList.remove("active");
+        formSignUp.classList.add("active");  formSignIn.classList.remove("active");
+        document.getElementById("modalTitle").textContent = "Create account";
+        document.getElementById("modalSub").textContent   = "Join thousands of travellers in Tanzania";
+      }
+    }
+
+    function loginUser(name, email) {
+      currentUser = { name, email };
+      navAvatar.textContent = name.charAt(0).toUpperCase();
+      navAvatar.classList.add("show");
+      signInBtn.style.display = "none";
+      closeModal();
+      showToast("Welcome, " + name + "! \u{1F44B}");
+    }
+
+    signInBtn.addEventListener("click", () => openModal("signin"));
+    modalClose.addEventListener("click", closeModal);
+    modal.addEventListener("click", e => { if (e.target === modal) closeModal(); });
+    document.addEventListener("keydown", e => { if (e.key === "Escape") closeModal(); });
+
+    tabSignIn.addEventListener("click", () => switchTab("signin"));
+    tabSignUp.addEventListener("click", () => switchTab("signup"));
+    document.getElementById("switchToSignUp").addEventListener("click", () => switchTab("signup"));
+    document.getElementById("switchToSignIn").addEventListener("click", () => switchTab("signin"));
+
+    document.getElementById("siSubmit").addEventListener("click", () => {
+      clearErrors();
+      const email = document.getElementById("siEmail").value.trim();
+      const pass  = document.getElementById("siPassword").value;
+      let valid = true;
+      if (!isEmail(email)) { fieldError("siEmail",    "siEmailErr"); valid = false; }
+      if (pass.length < 6) { fieldError("siPassword", "siPassErr");  valid = false; }
+      if (!valid) return;
+      const raw = email.split("@")[0];
+      loginUser(raw.charAt(0).toUpperCase() + raw.slice(1), email);
+    });
+
+    document.getElementById("suSubmit").addEventListener("click", () => {
+      clearErrors();
+      const first   = document.getElementById("suFirst").value.trim();
+      const last    = document.getElementById("suLast").value.trim();
+      const email   = document.getElementById("suEmail").value.trim();
+      const pass    = document.getElementById("suPassword").value;
+      const confirm = document.getElementById("suConfirm").value;
+      let valid = true;
+      if (!first)           { fieldError("suFirst",    "suFirstErr");   valid = false; }
+      if (!last)            { fieldError("suLast",     "suLastErr");    valid = false; }
+      if (!isEmail(email))  { fieldError("suEmail",    "suEmailErr");   valid = false; }
+      if (pass.length < 6)  { fieldError("suPassword", "suPassErr");    valid = false; }
+      if (pass !== confirm) { fieldError("suConfirm",  "suConfirmErr"); valid = false; }
+      if (!valid) return;
+      loginUser(first, email);
+    });
+
+    document.getElementById("googleBtn").addEventListener("click", () => {
+      showToast("Google sign-in coming soon!");
+    });
+
+    navAvatar.addEventListener("click", () => {
+      currentUser = null;
+      navAvatar.classList.remove("show");
+      navAvatar.textContent = "";
+      signInBtn.style.display = "";
+      showToast("Signed out successfully.");
+    });
+  </script>
+</body>
+</html>
